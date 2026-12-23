@@ -2,29 +2,17 @@ class Solution {
     public int maxSubarrayLength(int[] nums, int k) {
         int i=0;
         int j=0;
-        int ans=0,len=0;
-        HashMap<Integer,Integer> map=new HashMap<>();
+        int ans=Integer.MIN_VALUE;
+        Map<Integer,Integer> map=new HashMap<>();
         while(i<nums.length){
-            int c=nums[i];
-            map.put(c,map.getOrDefault(c,0)+1);
-            if(j<i && map.containsKey(c) && map.get(c)>k){
-                ans=Math.max(ans,i-j);
-                while(map.get(c)>k){
-
+            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+                while(j<nums.length && map.get(nums[i])>k){
                     map.put(nums[j],map.getOrDefault(nums[j],0)-1);
                     j++;
                 }
-                // j++;
-                
-                
-
-            }
-            
+                ans=Math.max(i-j+1,ans);
                 i++;
-            
         }
-        ans=Math.max(ans,i-j);
         return ans;
-
     }
 }
